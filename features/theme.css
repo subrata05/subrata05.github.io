@@ -1,189 +1,49 @@
-/* ==================================================
-   PORTFOLIO DARK THEME
-   ================================================== */
-
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #111713;
-  --surface: #19221c;
-  --text: #edf3ee;
-  --muted: #aab8ae;
-  --line: #303d34;
-  --accent: #8bd3ad;
-  --accent-soft: #24392d;
+  --bg: #202124;
+  --surface: #292a2d;
+  --surface-2: #2d2e31;
+  --surface-3: #35363a;
+  --text: #e8eaed;
+  --text-2: #bdc1c6;
+  --muted: #9aa0a6;
+  --line: #3c4043;
+
+  --accent: #8ab4f8;
+  --accent-hover: #aecbfa;
+  --accent-ink: #d2e3fc;
+  --accent-soft: #2a3a57;
+  --on-accent: #202124;
+
+  --header-bg: rgba(32, 33, 36, 0.92);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 3px 1px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.6), 0 4px 8px 3px rgba(0, 0, 0, 0.35);
 }
 
-/* Base layout */
+/* Syntax highlighting */
 
-:root[data-theme="dark"] body {
-  background: var(--bg);
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .site-header {
-  background: rgba(17, 23, 19, 0.96);
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] .site-nav {
-  color: #d0dbd3;
-}
-
-:root[data-theme="dark"] .nav-resume {
-  border-color: #46564a;
-  color: var(--text);
-}
-
-/* Header buttons */
-
-:root[data-theme="dark"] .menu-toggle,
-:root[data-theme="dark"] .theme-toggle {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--line);
-}
-
-/* Links and accent text */
-
-:root[data-theme="dark"] .eyebrow,
-:root[data-theme="dark"] h1 span,
-:root[data-theme="dark"] .text-link,
-:root[data-theme="dark"] .card-link,
-:root[data-theme="dark"] .card-arrow,
-:root[data-theme="dark"] .post-arrow,
-:root[data-theme="dark"] .contact-value,
-:root[data-theme="dark"] .prose a {
-  color: var(--accent);
-}
-
-/* Buttons */
-
-:root[data-theme="dark"] .button-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] .button-primary:hover {
-  background: #326c50;
-}
-
-/* Cards and containers */
-
-:root[data-theme="dark"] .project-card,
-:root[data-theme="dark"] .skip-link {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .tag {
-  background: #2a4234;
-  color: #c5efd5;
-}
-
-:root[data-theme="dark"] .contact-band {
-  background: #20362a;
-}
-
-:root[data-theme="dark"] .contact-band p:not(.eyebrow) {
-  color: #c2d2c7;
-}
-
-/* Blog text */
-
-:root[data-theme="dark"] .prose p,
-:root[data-theme="dark"] .prose li {
-  color: #d0dbd3;
-}
-
-:root[data-theme="dark"] .prose blockquote {
-  color: var(--muted);
-}
-
-:root[data-theme="dark"] .prose code,
-:root[data-theme="dark"] code {
-  background: #29342d;
-  color: #e5eee7;
-}
-
-:root[data-theme="dark"] pre,
 :root[data-theme="dark"] .highlight {
-  background: #0b100d;
-  color: #e5eee7;
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] .note {
-  background: #202b23;
-  color: var(--muted);
-  border-left-color: #739681;
-}
-
-/* Footer */
-
-:root[data-theme="dark"] .site-footer {
-  border-color: var(--line);
-}
-
-/* Images */
-
-:root[data-theme="dark"] .about-photo,
-:root[data-theme="dark"] .hero-photo,
-:root[data-theme="dark"] .prose img,
-:root[data-theme="dark"] .media-figure img {
-  border-color: var(--line);
+  --tok-comment: #9aa0a6;
+  --tok-keyword: #8ab4f8;
+  --tok-type: #d7aefb;
+  --tok-string: #81c995;
+  --tok-number: #fdd663;
+  --tok-func: #aecbfa;
+  --tok-meta: #f28b82;
 }
 
 /* Tables */
 
-:root[data-theme="dark"] table {
-  border-collapse: collapse;
-  color: var(--text);
-}
-
-:root[data-theme="dark"] th,
-:root[data-theme="dark"] td {
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] th {
-  background: #243129;
-}
-
-:root[data-theme="dark"] tr:nth-child(even) {
-  background: #18211b;
-}
-
-/* Separators */
-
-:root[data-theme="dark"] hr {
-  border-color: var(--line);
-}
-
-/* Form controls */
-
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] textarea,
-:root[data-theme="dark"] select {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--line);
-}
-
-/* Category labels */
-
-:root[data-theme="dark"] .category-tag {
-  color: #b7d9f2;
-  border-color: rgba(130, 180, 220, 0.4);
-  background: rgba(100, 140, 180, 0.16);
+:root[data-theme="dark"] .prose tr:nth-child(even) td {
+  background: var(--surface-2);
 }
 
 
 /* ==================================================
    THEME TOGGLE BUTTON
-   Icon-only design, aligned with the site header.
+   Round icon button, aligned with the site header.
    ================================================== */
 
 .theme-toggle {
@@ -197,30 +57,27 @@
   height: 40px;
   padding: 0;
 
-  border: 1px solid #cbd5cd;
-  border-radius: 8px;
+  border: 0;
+  border-radius: 50%;
 
   background: transparent;
-  color: var(--text);
+  color: var(--muted);
 
   cursor: pointer;
 
   transition:
     background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease;
+    color 0.15s ease;
 }
 
 .theme-toggle:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  transform: translateY(-1px);
+  background: var(--surface-3);
+  color: var(--text);
 }
 
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .theme-toggle .theme-icon {
@@ -239,7 +96,7 @@
   display: none;
 }
 
-/* Keep the button aligned with the rest of the header. */
+/* Header order: brand, navigation, theme toggle, menu button. */
 
 .nav-wrap > .brand {
   order: 1;
@@ -264,17 +121,13 @@
    regardless of the website's current theme.
    ================================================== */
 
-/* White diagram container */
-
 .mermaid-diagram,
 :root[data-theme="dark"] .mermaid-diagram,
 :root[data-theme="dark"] .article-page .mermaid-diagram {
   background: #ffffff !important;
   color: #222222 !important;
-  border-color: #e2e5df;
+  border-color: #dadce0;
 }
-
-/* Mermaid rendering container */
 
 .mermaid-diagram .mermaid,
 :root[data-theme="dark"] .mermaid-diagram .mermaid,
@@ -292,8 +145,6 @@
   text-align: center;
 }
 
-/* SVG canvas */
-
 .mermaid-diagram svg,
 :root[data-theme="dark"] .mermaid-diagram svg,
 :root[data-theme="dark"] .article-page .mermaid-diagram svg {
@@ -304,19 +155,12 @@
   color: #222222 !important;
 }
 
-/*
- * Preserve light-theme text colors in SVG diagrams.
- * Mermaid generally renders labels as SVG text elements.
- */
+/* Keep light-theme text colours inside the diagrams. */
 
 :root[data-theme="dark"] .mermaid-diagram svg text,
 :root[data-theme="dark"] .mermaid-diagram svg tspan {
   fill: #222222;
 }
-
-/*
- * Preserve readable labels when Mermaid uses foreignObject.
- */
 
 :root[data-theme="dark"] .mermaid-diagram svg foreignObject,
 :root[data-theme="dark"] .mermaid-diagram svg foreignObject div,
@@ -326,10 +170,8 @@
   background-color: transparent !important;
 }
 
-/*
- * Do not apply the portfolio's dark-theme code-block
- * colors to Mermaid diagram containers.
- */
+/* Do not apply the dark code-block colours to diagram containers.
+   The Mermaid initialisation in default.html uses theme: 'default'. */
 
 :root[data-theme="dark"] .mermaid-diagram pre,
 :root[data-theme="dark"] .mermaid-diagram code,
@@ -338,14 +180,6 @@
   color: #222222 !important;
   border-color: transparent;
 }
-
-/*
- * Keep Mermaid node, edge, and label backgrounds
- * controlled by the diagram's own generated styles.
- *
- * The Mermaid initialization in default.html should
- * use theme: 'default' and light themeVariables.
- */
 
 
 /* ==================================================
@@ -357,11 +191,8 @@
     position: relative;
   }
 
-  /*
-   * Header order on mobile:
-   * Brand | Menu | Theme icon
-   * Navigation appears on the next row when opened.
-   */
+  /* Mobile header order: brand | menu | theme icon.
+     The navigation opens on its own row. */
 
   .nav-wrap > .brand {
     order: 1;

@@ -58,7 +58,7 @@
     var themeColor = document.querySelector('meta[name="theme-color"]');
 
     if (themeColor) {
-      themeColor.setAttribute("content", isDark ? "#111713" : "#f8f8f5");
+      themeColor.setAttribute("content", isDark ? "#202124" : "#ffffff");
     }
 
     if (savePreference) {

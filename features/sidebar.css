@@ -406,3 +406,46 @@ body { background: var(--page-bg); }
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
   }
 }
+
+
+/* ==================================================
+   WIDER, CONSISTENT CONTENT WIDTH
+   Every page frame fills the same container; only
+   long-form text keeps a readable line length.
+   ================================================== */
+
+@media (min-width: 721px) {
+
+  :root { --max: 1360px; }
+
+  .site-main {
+    padding-left: max(28px, calc((100vw - var(--sb-w) - var(--gap) * 3 - var(--max)) / 2));
+    padding-right: max(28px, calc((100vw - var(--sb-w) - var(--gap) * 3 - var(--max)) / 2));
+  }
+
+  .page-intro,
+  .article-page,
+  .experience-timeline,
+  .contact-options,
+  .section-copy {
+    max-width: none;
+  }
+
+  .article-page { margin: 0; }
+
+  .hero-copy { max-width: 720px; }
+
+  .prose,
+  .article-page .prose {
+    max-width: 920px;
+  }
+
+  /* Intro paragraphs: let short sentences stay on one line. */
+  .hero-copy { max-width: 820px; }
+
+  .contact-band p:not(.eyebrow),
+  .writing-intro .lead,
+  .article-header .lead {
+    max-width: none;
+  }
+}

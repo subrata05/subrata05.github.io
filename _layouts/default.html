@@ -164,6 +164,7 @@
 
       <nav class="site-nav" aria-label="Main navigation">
         {% assign current_path = page.url %}
+        <a class="nav-home{% if current_path == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}"{% if current_path == '/' %} aria-current="page"{% endif %}>Home</a>
         <a href="{{ '/about/' | relative_url }}"{% if current_path contains '/about/' %} class="is-active"{% endif %}{% if current_path == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/projects/' | relative_url }}"{% if current_path contains '/projects/' %} class="is-active"{% endif %}{% if current_path == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
         <a href="{{ '/experience/' | relative_url }}"{% if current_path contains '/experience/' %} class="is-active"{% endif %}{% if current_path == '/experience/' %} aria-current="page"{% endif %}>Experience</a>

@@ -1,0 +1,403 @@
+/* ==========================================================================
+   SIDEBAR THEME (Hashnode-style)
+   Loaded last. Turns the sticky header into a floating left sidebar and
+   restyles surfaces. Markup and content are unchanged.
+   ========================================================================== */
+
+:root {
+  --sb-w: 256px;
+  --gap: 14px;
+
+  --page-bg: #e9ecf2;
+  --sb-bg: #ffffff;
+  --panel-bg: #ffffff;
+  --panel-glow: rgba(26, 115, 232, 0.12);
+  --dot: rgba(32, 33, 36, 0.07);
+  --cta-bg: var(--text);
+  --cta-fg: var(--bg);
+  --nav-hover: rgba(32, 33, 36, 0.06);
+  --nav-active: rgba(26, 115, 232, 0.10);
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #050507;
+  --sb-bg: #000000;
+  --panel-bg: #090c15;
+  --panel-glow: rgba(64, 98, 200, 0.34);
+  --dot: rgba(255, 255, 255, 0.055);
+  --nav-hover: rgba(255, 255, 255, 0.06);
+  --nav-active: rgba(124, 156, 255, 0.14);
+}
+
+body { background: var(--page-bg); }
+
+/* Icons: drawn with CSS masks so the nav markup stays untouched. */
+.site-nav a:not(.nav-resume)::before {
+  content: "";
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.2s ease;
+}
+
+.site-nav a[href$="/about/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
+}
+
+.site-nav a[href$="/projects/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cpath d='M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3'/%3E%3C/svg%3E");
+}
+
+.site-nav a[href$="/experience/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E");
+}
+
+.site-nav a[href$="/blog/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4Z'/%3E%3C/svg%3E");
+}
+
+.site-nav a[href$="/contact/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+}
+
+.site-nav a:not(.nav-resume) { gap: 12px; }
+.site-nav a:not(.nav-resume):hover::before { opacity: 1; transform: scale(1.08); }
+.site-nav a.is-active::before { opacity: 1; }
+
+.site-header {
+  background: var(--sb-bg);
+}
+
+.sidebar-toggle { display: none; }
+
+@media (max-width: 720px) {
+  .site-header { border-bottom: 1px solid var(--line); }
+  .nav-resume {
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+  }
+  .nav-resume:hover { background: var(--cta-bg); color: var(--cta-fg); opacity: 0.88; }
+}
+
+
+/* ==================================================
+   DESKTOP: FLOATING LEFT SIDEBAR
+   ================================================== */
+
+@media (min-width: 721px) {
+
+  html { scroll-padding-top: 24px; }
+
+  body {
+    padding: var(--gap) var(--gap) 0 calc(var(--sb-w) + var(--gap) * 2);
+  }
+
+  .site-header {
+    position: fixed;
+    top: var(--gap);
+    bottom: var(--gap);
+    left: var(--gap);
+    width: var(--sb-w);
+    max-height: none;
+    padding: 14px 12px 12px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset, var(--shadow-1);
+    overflow: hidden;
+  }
+
+  .nav-wrap {
+    height: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .brand {
+    margin: 0;
+    padding: 4px 12px 14px;
+    font-size: 1.7rem;
+  }
+
+  .brand span {
+    text-shadow: 0 0 18px var(--accent);
+  }
+
+  .site-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    align-self: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    font-size: 0.9375rem;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar { display: none; }
+
+  .site-nav::before {
+    content: "Navigate";
+    padding: 6px 12px 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .site-nav a:not(.nav-resume) {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--text-2);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .site-nav a:not(.nav-resume):hover {
+    background: var(--nav-hover);
+    color: var(--text);
+  }
+
+  .site-nav a.is-active,
+  .site-nav a.is-active:hover {
+    background: var(--nav-active);
+    border-color: var(--line);
+    color: var(--text);
+  }
+
+  .site-nav a.is-active::before { color: var(--accent); }
+
+  /* The old tab underline becomes a glowing dot at the right edge. */
+  .site-nav a:not(.nav-resume)::after {
+    position: static;
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    transform: scale(0);
+    transition: transform 0.2s ease;
+  }
+
+  .site-nav a.is-active::after { transform: scale(1); }
+
+  /* Resume: white pill pinned to the bottom, like "Start your blog". */
+  .nav-resume {
+    display: flex;
+    justify-content: center;
+    margin: auto 0 8px;
+    padding: 11px 18px;
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+  }
+
+  .nav-resume:hover {
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Theme toggle becomes a full-width row with a label. */
+  .theme-toggle {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    justify-content: flex-start;
+    gap: 12px;
+    border-radius: 12px;
+    color: var(--text-2);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .theme-toggle::after { content: "Theme"; }
+
+  /* Main content: a rounded glowing panel with a faint dot grid. */
+  .site-main {
+    max-width: none;
+    min-height: calc(100vh - var(--gap) * 2);
+    margin: 0;
+    padding: 0 max(32px, calc((100vw - var(--sb-w) - var(--gap) * 3 - var(--max)) / 2)) 80px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background:
+      radial-gradient(90% 420px at 50% -80px, var(--panel-glow), transparent 75%),
+      radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 22px 22px,
+      var(--panel-bg);
+  }
+
+  .site-footer {
+    margin: 0 0 var(--gap);
+    border-top: 0;
+    background: transparent;
+  }
+}
+
+
+/* ==================================================
+   SIDEBAR TOGGLE + COLLAPSED (ICON RAIL) STATE
+   ================================================== */
+
+@media (min-width: 721px) {
+
+  .site-header,
+  body {
+    transition: width 0.22s ease, padding 0.22s ease;
+  }
+
+  .sidebar-toggle {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .sidebar-toggle:hover { background: var(--nav-hover); color: var(--text); }
+  .sidebar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .nav-wrap > .sidebar-toggle { order: 0; }
+
+  /* Collapsed: narrow icon rail */
+  :root[data-sidebar="collapsed"] { --sb-w: 64px; }
+
+  :root[data-sidebar="collapsed"] .site-header { padding: 14px 10px 12px; }
+
+  :root[data-sidebar="collapsed"] .nav-wrap { align-items: center; gap: 10px; }
+
+  :root[data-sidebar="collapsed"] .brand { display: none; }
+
+  :root[data-sidebar="collapsed"] .sidebar-toggle {
+    position: static;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 4px;
+  }
+
+  :root[data-sidebar="collapsed"] .site-nav {
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    font-size: 0;
+    overflow: visible;
+  }
+
+  :root[data-sidebar="collapsed"] .site-nav::before { display: none; }
+
+  :root[data-sidebar="collapsed"] .site-nav a:not(.nav-resume) {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+
+  :root[data-sidebar="collapsed"] .site-nav a:not(.nav-resume)::after { display: none; }
+
+  :root[data-sidebar="collapsed"] .site-nav a:not(.nav-resume)::before {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Resume becomes a round white button with a document icon. */
+  :root[data-sidebar="collapsed"] .nav-resume {
+    width: 40px;
+    height: 40px;
+    margin: auto 0 4px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+    align-items: center;
+  }
+
+  :root[data-sidebar="collapsed"] .nav-resume::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    -webkit-mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E");
+    mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h8'/%3E%3C/svg%3E");
+  }
+
+  :root[data-sidebar="collapsed"] .theme-toggle {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  :root[data-sidebar="collapsed"] .theme-toggle::after { display: none; }
+}
+
+
+/* ==================================================
+   GET IN TOUCH (outlined button under Resume)
+   ================================================== */
+
+.nav-contact,
+.nav-contact:hover {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.nav-contact:hover { background: var(--nav-hover); opacity: 1; }
+
+@media (min-width: 721px) {
+  .nav-resume { margin-bottom: 0; }
+
+  .nav-contact {
+    margin: 0 0 8px;
+    box-shadow: none;
+  }
+
+  .nav-contact:hover { box-shadow: none; }
+
+  :root[data-sidebar="collapsed"] .nav-resume { margin-bottom: 0; }
+
+  :root[data-sidebar="collapsed"] .nav-contact {
+    margin: 0 0 4px;
+  }
+
+  :root[data-sidebar="collapsed"] .nav-contact::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+  }
+}

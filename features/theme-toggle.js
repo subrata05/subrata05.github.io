@@ -6,15 +6,15 @@
 
   var root = document.documentElement;
   var button = document.getElementById("theme-toggle");
-  var storageKey = "subrata-portfolio-theme";
+  var storageKey = "subrata-portfolio-theme-v2";
 
   function getTheme() {
     try {
-      return window.localStorage.getItem(storageKey) === "dark"
-        ? "dark"
-        : "light";
+      return window.localStorage.getItem(storageKey) === "light"
+        ? "light"
+        : "dark";
     } catch (error) {
-      return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      return root.getAttribute("data-theme") === "light" ? "light" : "dark";
     }
   }
 
@@ -58,7 +58,7 @@
     var themeColor = document.querySelector('meta[name="theme-color"]');
 
     if (themeColor) {
-      themeColor.setAttribute("content", isDark ? "#202124" : "#ffffff");
+      themeColor.setAttribute("content", isDark ? "#000000" : "#ffffff");
     }
 
     if (savePreference) {

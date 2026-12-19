@@ -526,3 +526,76 @@ body { background: var(--page-bg); }
     justify-content: flex-end;
   }
 }
+
+
+/* ==================================================
+   CONTACT BAND: centred call-to-action with glow
+   ================================================== */
+
+.contact-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background:
+    radial-gradient(70% 130% at 50% -10%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    var(--accent-soft);
+  box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Soft glow rising from the bottom edge. */
+.contact-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -180px;
+  width: 520px;
+  height: 260px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.contact-band .eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.contact-band h2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  letter-spacing: -0.02em;
+}
+
+.contact-band p:not(.eyebrow) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-band .button {
+  margin-top: 16px;
+  padding: 14px 34px;
+  box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.15s ease;
+}
+
+.contact-band .button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -8px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+@media (min-width: 721px) {
+  .contact-band { padding: 72px 48px 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-band .button { transition: none; }
+  .contact-band .button:hover { transform: none; }
+}

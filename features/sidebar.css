@@ -449,3 +449,80 @@ body { background: var(--page-bg); }
     max-width: none;
   }
 }
+
+
+/* ==================================================
+   FOOTER INSIDE THE PANEL
+   Main + footer read as one rounded panel; short pages
+   push the footer to the bottom of the screen.
+   ================================================== */
+
+@media (min-width: 721px) {
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: var(--gap);
+  }
+
+  .site-main {
+    flex: 1 0 auto;
+    min-height: 0;
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+  }
+
+  .site-footer {
+    flex: 0 0 auto;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 0 0 26px 26px;
+    background:
+      radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 0 0 / 22px 22px,
+      var(--panel-bg);
+  }
+
+  .footer-inner {
+    max-width: none;
+    margin: 0;
+    padding: 28px max(28px, calc((100vw - var(--sb-w) - var(--gap) * 3 - var(--max)) / 2)) 32px;
+  }
+
+  /* The sidebar's brand padding must not indent the footer brand. */
+  .footer-brand .brand {
+    padding: 0;
+    font-size: 1.4rem;
+  }
+}
+
+
+/* ==================================================
+   FOOTER ROW: brand + copyright left, links right
+   ================================================== */
+
+@media (min-width: 721px) {
+
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 24px;
+  }
+
+  .footer-brand { grid-column: 1; grid-row: 1; }
+
+  .copyright {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 !important;
+    padding: 0;
+    border-top: 0;
+    text-align: left;
+  }
+
+  .footer-links {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-content: flex-end;
+  }
+}

@@ -626,6 +626,31 @@ body { background: var(--page-bg); }
 
 .contact-option:first-child { border-top: 1px solid var(--line); }
 
+
+.contact-option:hover .contact-label { color: var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-option { transition: none; }
+  .contact-option:hover { transform: none; }
+}
+
+
+/* ==================================================
+   CARD HOVER (same as the Contact cards)
+   Lift, blue-tinted border and the standard shadow.
+   ================================================== */
+
+.project-card,
+.experience-timeline .timeline-item,
+.writing-item,
+.contact-option {
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.project-card:hover,
+.experience-timeline .timeline-item:hover,
+.writing-item:hover,
 .contact-option:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
@@ -633,9 +658,52 @@ body { background: var(--page-bg); }
   box-shadow: var(--shadow-2);
 }
 
-.contact-option:hover .contact-label { color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .experience-timeline .timeline-item:hover,
+  .writing-item:hover,
+  .contact-option:hover { transform: none; }
+}
+
+
+/* ==================================================
+   HOME PAGE: Experience + Latest writing as separate cards
+   ================================================== */
+
+.timeline:not(.experience-timeline),
+.post-list {
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.post-list { display: flex; flex-direction: column; }
+
+.timeline:not(.experience-timeline) .timeline-item,
+.post-row {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.timeline:not(.experience-timeline) .timeline-item:first-child,
+.post-row:first-child { border: 1px solid var(--line); }
+
+.post-row { padding: 22px 28px; }
+
+.timeline:not(.experience-timeline) .timeline-item:hover,
+.post-row:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-option { transition: none; }
-  .contact-option:hover { transform: none; }
+  .timeline:not(.experience-timeline) .timeline-item:hover,
+  .post-row:hover { transform: none; }
 }

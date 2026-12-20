@@ -142,7 +142,17 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <button class="drawer-open" id="drawer-open" type="button" aria-label="Open menu"
+    aria-controls="site-drawer" aria-expanded="false">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h10" />
+    </svg>
+    <span>SS<i>.</i></span>
+  </button>
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+
+  <header class="site-header" id="site-drawer">
     <div class="nav-wrap">
 
       <a class="brand" href="{{ '/' | relative_url }}">
@@ -278,8 +288,28 @@
 
       sync();
 
+      /* Phones: the sidebar is a slide-in drawer. */
+      var mobile = window.matchMedia('(max-width: 720px)');
+      var openBtn = document.getElementById('drawer-open');
+      var scrim = document.getElementById('drawer-scrim');
+
+      function setDrawer(open) {
+        if (open) { root.setAttribute('data-drawer', 'open'); }
+        else { root.removeAttribute('data-drawer'); }
+        if (openBtn) { openBtn.setAttribute('aria-expanded', String(open)); }
+      }
+
+      if (openBtn) { openBtn.addEventListener('click', function () { setDrawer(true); }); }
+      if (scrim) { scrim.addEventListener('click', function () { setDrawer(false); }); }
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setDrawer(false); } });
+      document.querySelectorAll('.site-nav a').forEach(function (a) {
+        a.addEventListener('click', function () { setDrawer(false); });
+      });
+      window.addEventListener('resize', function () { if (!mobile.matches) { setDrawer(false); } });
+
       if (btn) {
         btn.addEventListener('click', function () {
+          if (mobile.matches) { setDrawer(false); return; }
           var c = root.getAttribute('data-sidebar') === 'collapsed';
           if (c) { root.removeAttribute('data-sidebar'); }
           else { root.setAttribute('data-sidebar', 'collapsed'); }

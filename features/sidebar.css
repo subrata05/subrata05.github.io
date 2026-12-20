@@ -707,3 +707,27 @@ body { background: var(--page-bg); }
   .timeline:not(.experience-timeline) .timeline-item:hover,
   .post-row:hover { transform: none; }
 }
+
+
+/* ==================================================
+   CLICKABLE CARD TITLES: white, blue on hover
+   (same behaviour as the home page "Latest writing")
+   ================================================== */
+
+.project-card h3 a,
+.writing-item-content h2 a,
+.contact-value {
+  color: var(--text);
+  transition: color 0.15s ease;
+}
+
+.project-card:hover h3 a,
+.writing-item:hover .writing-item-content h2 a,
+.contact-option:hover .contact-value {
+  color: var(--accent);
+}
+
+.writing-item-content h2 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}

@@ -255,7 +255,7 @@
 
   <script src="{{ '/features/theme-toggle.js' | relative_url }}" defer></script>
 
-  <!-- Sidebar collapse: remembers the choice, adds hover labels. -->
+  <!-- Sidebar collapse (remembers the choice, adds hover labels) and page effects (card spotlight, scroll reveal). -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -287,6 +287,42 @@
           try { localStorage.setItem(key, c ? 'expanded' : 'collapsed'); } catch (e) {}
         });
       }
+    }());
+
+    (function () {
+      "use strict";
+
+      var root = document.documentElement;
+      root.classList.add("js");
+
+      /* Cursor spotlight: pass the pointer position to the hovered card. */
+      var cards = ".project-card, .timeline-item, .writing-item, .contact-option, .post-row";
+
+      document.addEventListener("pointermove", function (event) {
+        var card = event.target.closest && event.target.closest(cards);
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", event.clientX - rect.left + "px");
+        card.style.setProperty("--my", event.clientY - rect.top + "px");
+      }, { passive: true });
+
+      /* Scroll reveal for sections. */
+      var items = document.querySelectorAll(".section, .page-intro, .contact-band");
+      if (!("IntersectionObserver" in window)) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+      items.forEach(function (el) {
+        el.classList.add("reveal");
+        observer.observe(el);
+      });
     }());
   </script>
 

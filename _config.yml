@@ -31,15 +31,9 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
 
-header_pages:
-  - about.md
-  - projects.md
-  - experience.md
-  - blog.md
-  - contact.md
-
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - vendor
+

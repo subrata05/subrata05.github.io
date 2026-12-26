@@ -433,8 +433,6 @@ body { background: var(--page-bg); }
 
   .article-page { margin: 0; }
 
-  .hero-copy { max-width: 720px; }
-
   .prose,
   .article-page .prose {
     max-width: 920px;
@@ -620,19 +618,12 @@ body { background: var(--page-bg); }
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
   background: var(--surface);
-  transition: transform 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .contact-option:first-child { border-top: 1px solid var(--line); }
 
 
 .contact-option:hover .contact-label { color: var(--text-2); }
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-option { transition: none; }
-  .contact-option:hover { transform: none; }
-}
 
 
 /* ==================================================
@@ -1052,6 +1043,7 @@ html { scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
   }
 
   .nav-wrap {
+    position: relative;
     height: 100%;
     min-height: 0;
     padding: 0;
@@ -1062,8 +1054,6 @@ html { scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
   }
 
   .brand { margin: 0; padding: 4px 12px 14px; font-size: 1.6rem; }
-
-  .menu-toggle { display: none; }
 
   .sidebar-toggle {
     position: absolute;

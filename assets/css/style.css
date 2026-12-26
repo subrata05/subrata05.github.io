@@ -239,22 +239,6 @@ h3 {
   box-shadow: var(--shadow-1);
 }
 
-.menu-toggle {
-  display: none;
-  padding: 8px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.menu-toggle:hover { background: var(--accent-soft); }
-
-
 /* 4. BUTTONS AND LINKS
    -------------------------------------------------------------------------- */
 
@@ -719,13 +703,6 @@ h3 {
 .writing-item-arrow { padding-top: 2px; color: var(--accent); transition: transform 0.15s ease; }
 
 .writing-item-arrow:hover { transform: translate(2px, -2px); }
-
-/* Older list markup kept for compatibility */
-.post-list-page { margin-bottom: 36px; }
-
-.post-title-wrap { display: flex; flex-direction: column; }
-
-.post-description { margin-top: 3px; color: var(--muted); font-size: 0.9rem; }
 
 
 /* 10. CONTACT
@@ -1216,20 +1193,6 @@ pre code {
   :root { --header-h: 60px; }
 
   .nav-wrap { padding: 0 20px; min-height: var(--header-h); flex-wrap: wrap; }
-
-  .menu-toggle { display: block; margin-left: auto; }
-
-  /* The opened menu is a dropdown (features/mobile-menu.css). */
-  .site-nav {
-    display: none;
-    width: 100%;
-    padding: 0 0 16px;
-    gap: 0;
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .site-nav.is-open { display: flex; }
 
   .site-nav a:not(.nav-resume) { height: 48px; padding: 0 12px; border-radius: var(--radius-s); }
 

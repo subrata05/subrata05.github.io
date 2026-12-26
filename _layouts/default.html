@@ -44,8 +44,6 @@
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/features/theme.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/features/sticky-header.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/features/mobile-menu.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/features/sidebar.css' | relative_url }}">
   
   {% seo %}
@@ -168,10 +166,6 @@
         </svg>
       </button>
 
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
-        Menu
-      </button>
-
       <nav class="site-nav" aria-label="Main navigation">
         {% assign current_path = page.url %}
         <a class="nav-home{% if current_path == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}"{% if current_path == '/' %} aria-current="page"{% endif %}>Home</a>
@@ -272,9 +266,6 @@
       var btn = document.getElementById('sidebar-toggle');
       var key = 'subrata-portfolio-sidebar';
 
-      document.querySelectorAll('.site-nav a').forEach(function (a) {
-        a.setAttribute('title', a.textContent.replace('↗', '').trim());
-      });
 
       function sync() {
         var c = root.getAttribute('data-sidebar') === 'collapsed';
@@ -303,6 +294,7 @@
       if (scrim) { scrim.addEventListener('click', function () { setDrawer(false); }); }
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setDrawer(false); } });
       document.querySelectorAll('.site-nav a').forEach(function (a) {
+        a.setAttribute('title', a.textContent.replace('↗', '').trim());
         a.addEventListener('click', function () { setDrawer(false); });
       });
       window.addEventListener('resize', function () { if (!mobile.matches) { setDrawer(false); } });
@@ -354,23 +346,6 @@
         observer.observe(el);
       });
     }());
-  </script>
-
-  <!-- Existing mobile navigation behaviour -->
-  <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.site-nav');
-
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => {
-        const open = nav.classList.toggle('is-open');
-
-        toggle.setAttribute(
-          'aria-expanded',
-          String(open)
-        );
-      });
-    }
   </script>
 
 </body>

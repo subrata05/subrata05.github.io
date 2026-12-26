@@ -435,7 +435,7 @@ body { background: var(--page-bg); }
 
   .prose,
   .article-page .prose {
-    max-width: 920px;
+    max-width: none;
   }
 
   /* Intro paragraphs: let short sentences stay on one line. */
@@ -1150,6 +1150,9 @@ html { scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
   /* Content: the same rounded panel as desktop. */
   .site-main {
     flex: 1 0 auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
     padding: 0 20px 48px;
     border: 1px solid var(--line);
     border-bottom: 0;
@@ -1244,4 +1247,17 @@ html { scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
   }
 
   .footer-links a { white-space: nowrap; }
+}
+
+
+/* ==================================================
+   BLOG CONTENT: justified paragraphs and list items
+   ================================================== */
+
+.article-page .prose p,
+.article-page .prose li {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }

@@ -55,12 +55,19 @@ permalink: /blog/
 
       <article class="writing-item">
 
-        <time
-          class="writing-date"
-          datetime="{{ post.date | date_to_xmlschema }}"
-        >
-          {{ post.date | date: "%d %b %Y" }}
-        </time>
+        {% assign words = post.content | strip_html | number_of_words %}
+        {% assign read_minutes = words | divided_by: 220.0 | round %}
+        {% if read_minutes < 1 %}{% assign read_minutes = 1 %}{% endif %}
+
+        <div class="writing-meta">
+          <time
+            class="writing-date"
+            datetime="{{ post.date | date_to_xmlschema }}"
+          >
+            {{ post.date | date: "%d %b %Y" }}
+          </time>
+          <span class="writing-readtime">{{ read_minutes }} min read</span>
+        </div>
 
         <div class="writing-item-content">
 

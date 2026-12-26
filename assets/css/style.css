@@ -1280,7 +1280,9 @@ pre code {
     padding: 20px;
   }
 
-  .writing-date { grid-column: 1; grid-row: 1; padding-top: 0; }
+  .writing-meta { grid-column: 1; grid-row: 1; }
+
+  .writing-date { padding-top: 0; }
 
   .writing-item-content { grid-column: 1; grid-row: 2; }
 

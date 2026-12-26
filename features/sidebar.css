@@ -1361,3 +1361,28 @@ html { scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
 @media (max-width: 720px) {
   .article-page .prose > p:first-of-type { font-size: 1.0625rem; }
 }
+
+
+
+/* ==================================================
+   WRITING LIST: read time under the date
+   ================================================== */
+
+.writing-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.writing-readtime {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+  .writing-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+
+  .writing-readtime { padding-top: 0; font-size: 0.8125rem; }
+}

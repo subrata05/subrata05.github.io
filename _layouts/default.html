@@ -328,6 +328,38 @@
         card.style.setProperty("--my", event.clientY - rect.top + "px");
       }, { passive: true });
 
+      /* READING PAGE (try-out): progress bar, read time, end link.
+         Delete this block to revert. */
+      var prose = document.querySelector(".article-page .prose");
+      if (prose) {
+        var bar = document.createElement("div");
+        bar.className = "read-progress";
+        bar.setAttribute("aria-hidden", "true");
+        document.body.appendChild(bar);
+
+        var updateBar = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = max > 0 ? window.scrollY / max : 0;
+          bar.style.transform = "scaleX(" + Math.min(Math.max(ratio, 0), 1) + ")";
+        };
+        updateBar();
+        window.addEventListener("scroll", updateBar, { passive: true });
+        window.addEventListener("resize", updateBar);
+
+        var words = prose.textContent.trim().split(/\s+/).length;
+        var eyebrow = document.querySelector(".article-header .eyebrow");
+        if (eyebrow) {
+          eyebrow.textContent += " · " + Math.max(1, Math.round(words / 220)) + " min read";
+        }
+
+        var back = document.querySelector(".article-page .back-link");
+        if (back) {
+          var endLink = back.cloneNode(true);
+          endLink.classList.add("back-link-end");
+          prose.insertAdjacentElement("afterend", endLink);
+        }
+      }
+
       /* Scroll reveal for sections. */
       var items = document.querySelectorAll(".section, .page-intro, .contact-band");
       if (!("IntersectionObserver" in window)) return;

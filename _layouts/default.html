@@ -252,7 +252,7 @@
     </div>
 
     <p class="copyright">
-      © {{ 'now' | date: "%Y" }} Subrata Sarkar
+      © <span id="copyright-year">{{ 'now' | date: "%Y" }}</span> Subrata Sarkar
     </p>
     </div>
   </footer>
@@ -261,6 +261,8 @@
 
   <!-- Sidebar collapse (remembers the choice, adds hover labels) and page effects (card spotlight, scroll reveal). -->
   <script>
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
     (function () {
       var root = document.documentElement;
       var btn = document.getElementById('sidebar-toggle');
